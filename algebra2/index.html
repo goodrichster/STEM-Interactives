@@ -2133,10 +2133,43 @@
             
             // Automatically switch to Algebra Fundamentals as the default section
             setTimeout(() => {
-                switchUnit('unit1');
-                setTimeout(() => {
-                    switchTopic('algebra-fundamentals');
-                }, 100);
+                // Hide all unit contents
+                document.querySelectorAll('.unit-content').forEach(unit => {
+                    unit.classList.remove('active');
+                });
+                
+                // Show unit1
+                const unit1 = document.getElementById('unit1');
+                if (unit1) {
+                    unit1.classList.add('active');
+                }
+                
+                // Hide all topic contents
+                document.querySelectorAll('.topic-content').forEach(topic => {
+                    topic.classList.remove('active');
+                });
+                
+                // Show algebra-fundamentals topic
+                const algebraFundamentals = document.getElementById('algebra-fundamentals');
+                if (algebraFundamentals) {
+                    algebraFundamentals.classList.add('active');
+                }
+                
+                // Remove active class from all topic buttons
+                document.querySelectorAll('.topic-button').forEach(button => {
+                    button.classList.remove('active');
+                });
+                
+                // Add active class to algebra-fundamentals button
+                const algebraFundamentalsButton = document.querySelector('[data-topic="algebra-fundamentals"]');
+                if (algebraFundamentalsButton) {
+                    algebraFundamentalsButton.classList.add('active');
+                }
+                
+                // Initialize the Algebra Fundamentals
+                if (typeof initializeAlgebraFundamentals === 'function') {
+                    initializeAlgebraFundamentals();
+                }
             }, 100);
         });
     </script>

@@ -35,7 +35,7 @@ function switchUnit(unitId, event) {
     }
     
     // Add active class to clicked unit card
-    if (event && event.target) {
+    if (event && event.target && typeof event.target.closest === 'function') {
         const clickedCard = event.target.closest('.unit-card');
         if (clickedCard) {
             clickedCard.classList.add('active');
@@ -82,10 +82,12 @@ function switchTopic(topicId) {
         selectedTopic.classList.add('active');
     }
     
-    // Add active class to clicked topic button
-    const clickedButton = event.target;
-    if (clickedButton && clickedButton.classList.contains('topic-button')) {
-        clickedButton.classList.add('active');
+    // Add active class to clicked topic button if event exists
+    if (typeof event !== 'undefined' && event && event.target) {
+        const clickedButton = event.target;
+        if (clickedButton && typeof clickedButton.classList !== 'undefined' && clickedButton.classList.contains('topic-button')) {
+            clickedButton.classList.add('active');
+        }
     }
     
     // Call the appropriate topic function

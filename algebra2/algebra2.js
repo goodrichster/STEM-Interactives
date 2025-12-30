@@ -36,10 +36,12 @@ function switchUnit(unitId) {
         selectedUnit.classList.add('active');
     }
     
-    // Add active class to clicked unit card
-    const clickedCard = event.target.closest('.unit-card');
-    if (clickedCard) {
-        clickedCard.classList.add('active');
+    // Add active class to clicked unit card if event exists
+    if (event && event.target && typeof event.target.closest === 'function') {
+        const clickedCard = event.target.closest('.unit-card');
+        if (clickedCard) {
+            clickedCard.classList.add('active');
+        }
     }
     
     // Initialize the first topic for the unit
@@ -83,10 +85,12 @@ function switchTopic(topicId) {
         selectedTopic.classList.add('active');
     }
     
-    // Add active class to clicked topic button
-    const clickedButton = event.target;
-    if (clickedButton && clickedButton.classList.contains('topic-button')) {
-        clickedButton.classList.add('active');
+    // Add active class to clicked topic button if event exists
+    if (event && event.target) {
+        const clickedButton = event.target;
+        if (clickedButton && typeof clickedButton.classList !== 'undefined' && clickedButton.classList.contains('topic-button')) {
+            clickedButton.classList.add('active');
+        }
     }
     
     // Initialize the selected topic
@@ -4087,9 +4091,45 @@ function ensureEventListeners() {
 window.addEventListener('load', function() {
     if (window.location.hash === '#algebra-fundamentals') {
         // Switch to the algebra fundamentals unit and topic
-        switchUnit('unit1');
+        // Use direct DOM manipulation to avoid event issues
         setTimeout(() => {
-            switchTopic('algebra-fundamentals');
+            // Hide all unit contents
+            document.querySelectorAll('.unit-content').forEach(unit => {
+                unit.classList.remove('active');
+            });
+            
+            // Show unit1
+            const unit1 = document.getElementById('unit1');
+            if (unit1) {
+                unit1.classList.add('active');
+            }
+            
+            // Hide all topic contents
+            document.querySelectorAll('.topic-content').forEach(topic => {
+                topic.classList.remove('active');
+            });
+            
+            // Show algebra-fundamentals topic
+            const algebraFundamentals = document.getElementById('algebra-fundamentals');
+            if (algebraFundamentals) {
+                algebraFundamentals.classList.add('active');
+            }
+            
+            // Remove active class from all topic buttons
+            document.querySelectorAll('.topic-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Add active class to algebra-fundamentals button
+            const algebraFundamentalsButton = document.querySelector('[data-topic="algebra-fundamentals"]');
+            if (algebraFundamentalsButton) {
+                algebraFundamentalsButton.classList.add('active');
+            }
+            
+            // Initialize the Algebra Fundamentals
+            if (typeof initializeAlgebraFundamentals === 'function') {
+                initializeAlgebraFundamentals();
+            }
         }, 100);
     }
 });
