@@ -50,6 +50,11 @@ class Algebra2ModuleLoader {
                 file: './units/unit9-statistics.js',
                 name: 'Unit 9: Statistics',
                 topics: ['data-distributions']
+            },
+            'flashcards': {
+                file: './units/flashcards.js',
+                name: 'Flashcards: Systems of Equations',
+                topics: []
             }
         };
     }
