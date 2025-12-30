@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sounds & Musical Frequencies - STEM Interactives</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .content-area {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .content-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .visualization-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .stats-canvas {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            background: white;
+            width: 100%;
+            height: 500px;
+            display: block;
+        }
+
+        .controls-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .control-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .control-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .control-button:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .info-panel {
+            background: #e8f4fd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .explanation-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .explanation-section h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .explanation-section p {
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #6c757d;
+        }
+
+        .frequency-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .frequency-table th,
+        .frequency-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .frequency-table th {
+            background-color: #e9ecef;
+        }
+
+        .frequency-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-link">← Back to Main Menu</a>
+            <h1>Sounds & Musical Frequencies</h1>
+            <p class="subtitle">Interactive exploration of sound waves and musical notes</p>
+        </div>
+        
+        <div class="content-area">
+            <div class="visualization-container">
+                <canvas id="soundCanvas" class="stats-canvas"></canvas>
+            </div>
+            <div class="controls-panel">
+                <div class="control-group">
+                    <label class="control-label">Note Selection:</label>
+                    <select id="noteSelect" class="control-input">
+                        <option value="C4">C4 (Middle C) - 261.63 Hz</option>
+                        <option value="D4">D4 - 293.66 Hz</option>
+                        <option value="E4">E4 - 329.63 Hz</option>
+                        <option value="F4">F4 - 349.23 Hz</option>
+                        <option value="G4">G4 - 392.00 Hz</option>
+                        <option value="A4">A4 - 440.00 Hz</option>
+                        <option value="B4">B4 - 493.88 Hz</option>
+                        <option value="C5">C5 - 523.25 Hz</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Frequency (Hz):</label>
+                    <input type="number" id="frequencyInput" class="control-input" value="261.63" min="20" max="20000" step="0.01">
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">Wave Type:</label>
+                    <select id="waveType" class="control-input">
+                        <option value="sine">Sine Wave</option>
+                        <option value="square">Square Wave</option>
+                        <option value="sawtooth">Sawtooth Wave</option>
+                        <option value="triangle">Triangle Wave</option>
+                    </select>
+                </div>
+                
+                <button class="control-button" onclick="window.Sounds?.updateVisualization?.()">Update Visualization</button>
+                <button class="control-button" onclick="window.Sounds?.playSound?.()">Play Sound</button>
+                <button class="control-button" onclick="window.Sounds?.stopSound?.()">Stop Sound</button>
+                
+                <div class="info-panel">
+                    <h4>Sound Information:</h4>
+                    <div id="soundInfo"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="explanation-section">
+            <h3>Understanding Sound and Musical Frequencies</h3>
+            
+            <p>Sound is a wave of pressure traveling through a medium (usually air). The frequency of a sound wave determines its pitch - higher frequencies produce higher pitched sounds, while lower frequencies produce lower pitched sounds.</p>
+            
+            <h4>Key Concepts:</h4>
+            <ul>
+                <li><strong>Frequency</strong>: The number of wave cycles per second, measured in Hertz (Hz)</li>
+                <li><strong>Pitch</strong>: How high or low a sound appears to our ears</li>
+                <li><strong>Amplitude</strong>: The height of the wave, which determines loudness</li>
+                <li><strong>Wavelength</strong>: The distance between wave peaks</li>
+            </ul>
+            
+            <h4>Musical Notes and Frequencies:</h4>
+            <p>In Western music, the standard tuning system uses A4 (the A above middle C) as 440 Hz. All other notes are derived from this using the equal temperament system, where each semitone is separated by a factor of the 12th root of 2 (approximately 1.059).</p>
+            
+            <table class="frequency-table">
+                <thead>
+                    <tr>
+                        <th>Note</th>
+                        <th>Frequency (Hz)</th>
+                        <th>Octave</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>C4</td>
+                        <td>261.63</td>
+                        <td>Middle C</td>
+                    </tr>
+                    <tr>
+                        <td>D4</td>
+                        <td>293.66</td>
+                        <td>4th</td>
+                    </tr>
+                    <tr>
+                        <td>E4</td>
+                        <td>329.63</td>
+                        <td>4th</td>
+                    </tr>
+                    <tr>
+                        <td>F4</td>
+                        <td>349.23</td>
+                        <td>4th</td>
+                    </tr>
+                    <tr>
+                        <td>G4</td>
+                        <td>392.00</td>
+                        <td>4th</td>
+                    </tr>
+                    <tr>
+                        <td>A4</td>
+                        <td>440.00</td>
+                        <td>4th (Standard Tuning)</td>
+                    </tr>
+                    <tr>
+                        <td>B4</td>
+                        <td>493.88</td>
+                        <td>4th</td>
+                    </tr>
+                    <tr>
+                        <td>C5</td>
+                        <td>523.25</td>
+                        <td>5th</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h4>Wave Types:</h4>
+            <ul>
+                <li><strong>Sine Wave</strong>: The most basic wave form, smooth and pure</li>
+                <li><strong>Square Wave</strong>: Contains only odd harmonics, produces a hollow sound</li>
+                <li><strong>Sawtooth Wave</strong>: Contains all harmonics, produces a bright, buzzy sound</li>
+                <li><strong>Triangle Wave</strong>: Contains only odd harmonics, softer than square wave</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Shared utilities -->
+    <script src="../shared/error-handler.js"></script>
+    <script src="../shared/canvas-utils.js"></script>
+    <script src="../shared/math-utils.js"></script>
+    
+    <!-- Sounds Module -->
+    <script src="sounds.js"></script>
+    
+    <!-- Initialize when DOM is loaded -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            window.Sounds?.init?.();
+        });
+    </script>
+</body>
+</html>

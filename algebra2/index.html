@@ -659,6 +659,7 @@
                 <button class="topic-button" data-topic="complex-numbers">Complex Numbers</button>
                 <button class="topic-button" data-topic="quadratic-formula">Quadratic Formula</button>
                 <button class="topic-button" data-topic="quadratic-systems">Quadratic Systems</button>
+                <button class="topic-button" data-topic="algebra-fundamentals">Algebra Fundamentals</button>
             </div>
 
             <!-- Domain & Range -->
@@ -838,6 +839,62 @@
                         <div class="info-panel">
                             <h4>System Solution:</h4>
                             <div id="systemsResults"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algebra Fundamentals Flashcards -->
+            <div id="algebra-fundamentals" class="topic-content">
+                <div class="flashcard-container">
+                    <div class="flashcard-header">
+                        <h2>Algebra Fundamentals</h2>
+                        <p>Key concepts and definitions</p>
+                    </div>
+
+                    <div class="flashcard-navigation">
+                        <button class="nav-button" id="prevCard">Previous</button>
+                        <div class="card-counter" id="cardCounter">1 / 9</div>
+                        <button class="nav-button" id="nextCard">Next</button>
+                    </div>
+
+                    <div class="flashcard-main">
+                        <div class="flashcard" id="mainFlashcard">
+                            <div class="flashcard-front">
+                                <div class="card-content">
+                                    <div class="card-label">Term</div>
+                                    <div class="math-formula" id="frontContent">Variable</div>
+                                    <div class="flip-hint">Click to see definition</div>
+                                </div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-content">
+                                    <div class="card-label">Definition</div>
+                                    <div class="math-formula" id="backContent">A letter that represents a number (x or y).</div>
+                                    <div class="flip-hint">Click to see term</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-controls">
+                        <button class="control-button" id="flipCard">Flip Card</button>
+                        <button class="control-button" id="showAll">Show All Cards</button>
+                        <button class="control-button" id="resetProgress">Reset Progress</button>
+                    </div>
+
+                    <div class="progress-tracker">
+                        <div class="progress-label">Mastery Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0% mastered</div>
+                    </div>
+
+                    <div class="all-cards-view" id="allCardsView" style="display: none;">
+                        <h3>All Algebra Fundamentals Terms</h3>
+                        <div class="cards-grid" id="allCardsGrid">
+                            <!-- All cards will be dynamically inserted here -->
                         </div>
                     </div>
                 </div>

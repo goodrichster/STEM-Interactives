@@ -111,6 +111,9 @@ function switchTopic(topicId) {
         case 'quadratic-systems':
             updateSystemsGraph();
             break;
+        case 'algebra-fundamentals':
+            initializeAlgebraFundamentals();
+            break;
         // Unit 2 topics
         case 'polynomial-graphs':
             updatePolynomial();
@@ -2719,7 +2722,14 @@ function performPolynomialOperation() {
                 break;
         }
     } else {
-        result = `Operation: ${operation}\nP(x) = ${polyP}\nQ(x) = ${polyQ}\n\nFor general polynomial operations:\n• Addition: Combine like terms\n• Subtraction: Distribute negative and combine\n• Multiplication: Use distributive property`;
+        result = `Operation: ${operation}
+P(x) = ${polyP}
+Q(x) = ${polyQ}
+
+For general polynomial operations:
+• Addition: Combine like terms
+• Subtraction: Distribute negative and combine
+• Multiplication: Use distributive property`;
     }
     
     const infoDiv = document.getElementById('operationsResults');
@@ -2768,7 +2778,13 @@ function factorPolynomial() {
                 result = 'x² - 5x + 6 = (x - 2)(x - 3)';
         }
     } else {
-        result = `Factoring ${poly}:\nMethod: ${method}\n\nGeneral approach:\n1. Look for GCF first\n2. Check for special patterns\n3. Use appropriate factoring technique`;
+        result = `Factoring ${poly}:
+Method: ${method}
+
+General approach:
+1. Look for GCF first
+2. Check for special patterns
+3. Use appropriate factoring technique`;
     }
     
     const infoDiv = document.getElementById('factoringResults');
@@ -2832,7 +2848,13 @@ function dividePolynomials() {
             result += 'Verification: (x + 1)(x² + x - 2) = x³ + 2x² - x - 2';
         }
     } else {
-        result = `Division: (${dividend}) ÷ (${divisor})\nMethod: ${method}\n\nFor polynomial division:\n• Divide leading terms\n• Multiply and subtract\n• Repeat until degree of remainder < divisor`;
+        result = `Division: (${dividend}) ÷ (${divisor})
+Method: ${method}
+
+For polynomial division:
+• Divide leading terms
+• Multiply and subtract
+• Repeat until degree of remainder < divisor`;
     }
     
     const infoDiv = document.getElementById('divisionResults');
@@ -2949,7 +2971,14 @@ function solvePolynomialEquation() {
                 break;
         }
     } else {
-        result = `Solving: ${equation}\nMethod: ${method}\n\nGeneral approach:\n• Set polynomial equal to zero\n• Factor if possible\n• Use appropriate theorem or method\n• Verify solutions`;
+        result = `Solving: ${equation}
+Method: ${method}
+
+General approach:
+• Set polynomial equal to zero
+• Factor if possible
+• Use appropriate theorem or method
+• Verify solutions`;
     }
     
     const infoDiv = document.getElementById('equationsResults');
@@ -3613,6 +3642,222 @@ function evaluateExpression() {
     if (infoDiv) {
         infoDiv.innerHTML = result;
     }
+}
+
+// Flashcard System for Algebra Fundamentals
+function initializeAlgebraFundamentalsFlashcards() {
+    // Define the flashcard data
+    const flashcardData = [
+        {
+            term: "Variable",
+            definition: "A letter that represents a number (x or y).",
+            tip: "What can change in an equation? → the variable"
+        },
+        {
+            term: "Coefficient",
+            definition: "The number in front of a variable.",
+            tip: "In 3x, the coefficient is 3."
+        },
+        {
+            term: "Constant",
+            definition: "A number without a variable.",
+            tip: "If there's no letter, it's a constant."
+        },
+        {
+            term: "Term",
+            definition: "A single part of an expression separated by + or −.",
+            tip: "In 4x − 7 + y, the terms are 4x, −7, and y."
+        },
+        {
+            term: "Combining Like Terms",
+            definition: "Adding or subtracting terms with the same variable.",
+            tip: "You can only combine terms with matching variables and exponents (e.g., 3x + 5x = 8x)."
+        },
+        {
+            term: "Isolating the Variable",
+            definition: "Getting one variable alone on one side of the equation.",
+            tip: "Whatever you do to one side, you must do to the other."
+        },
+        {
+            term: "Ordered Pair",
+            definition: "(x, y) — the solution to the system.",
+            tip: "Always written in the order (x, y)."
+        },
+        {
+            term: "Substitution",
+            definition: "Replacing a variable with its value.",
+            tip: "Plug one equation into the other."
+        },
+        {
+            term: "Elimination",
+            definition: "Adding or subtracting equations to cancel a variable.",
+            tip: "Line them up → add or subtract → one variable disappears."
+        }
+    ];
+    
+    // Current card index
+    let currentCardIndex = 0;
+    
+    // Track which cards have been reviewed and mastered
+    const cardStatus = {};
+    flashcardData.forEach((card, index) => {
+        cardStatus[index] = {
+            reviewed: false,
+            mastered: false,
+            incorrect: false
+        };
+    });
+    
+    // Get DOM elements
+    const frontContent = document.getElementById('frontContent');
+    const backContent = document.getElementById('backContent');
+    const cardCounter = document.getElementById('cardCounter');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const allCardsGrid = document.getElementById('allCardsGrid');
+    const allCardsView = document.getElementById('allCardsView');
+    
+    // Display current card
+    function displayCard(index) {
+        if (index >= 0 && index < flashcardData.length) {
+            currentCardIndex = index;
+            
+            // Update the front and back content
+            frontContent.textContent = flashcardData[index].term;
+            backContent.textContent = flashcardData[index].definition + "\n\n" + flashcardData[index].tip;
+            
+            // Update card counter
+            cardCounter.textContent = `${index + 1} / ${flashcardData.length}`;
+            
+            // Reset the card to front
+            document.getElementById('mainFlashcard').classList.remove('flipped');
+            
+            // Mark as reviewed
+            cardStatus[index].reviewed = true;
+            
+            // Update progress
+            updateProgress();
+        }
+    }
+    
+    // Update progress bar
+    function updateProgress() {
+        let reviewedCount = 0;
+        let masteredCount = 0;
+        
+        for (let i = 0; i < flashcardData.length; i++) {
+            if (cardStatus[i].reviewed) reviewedCount++;
+            if (cardStatus[i].mastered) masteredCount++;
+        }
+        
+        const progressPercent = Math.round((reviewedCount / flashcardData.length) * 100);
+        progressFill.style.width = `${progressPercent}%`;
+        progressText.textContent = `${progressPercent}% reviewed`;
+    }
+    
+    // Show all cards in grid view
+    function showAllCards() {
+        allCardsGrid.innerHTML = '';
+        
+        flashcardData.forEach((card, index) => {
+            const cardElement = document.createElement('div');
+            cardElement.className = 'mini-card';
+            
+            const termElement = document.createElement('div');
+            termElement.className = 'mini-card-function';
+            termElement.textContent = card.term;
+            
+            const defElement = document.createElement('div');
+            defElement.className = 'mini-card-derivative';
+            defElement.textContent = card.definition;
+            
+            cardElement.appendChild(termElement);
+            cardElement.appendChild(defElement);
+            
+            // Add click event to view the card in detail
+            cardElement.addEventListener('click', () => {
+                displayCard(index);
+                allCardsView.style.display = 'none';
+            });
+            
+            allCardsGrid.appendChild(cardElement);
+        });
+        
+        allCardsView.style.display = 'block';
+    }
+    
+    // Navigation event listeners
+    const prevCardBtn = document.getElementById('prevCard');
+    const nextCardBtn = document.getElementById('nextCard');
+    const flipCardBtn = document.getElementById('flipCard');
+    const mainFlashcard = document.getElementById('mainFlashcard');
+    const showAllBtn = document.getElementById('showAll');
+    const resetProgressBtn = document.getElementById('resetProgress');
+    
+    if (prevCardBtn) {
+        prevCardBtn.addEventListener('click', () => {
+            if (currentCardIndex > 0) {
+                displayCard(currentCardIndex - 1);
+            }
+        });
+    }
+    
+    if (nextCardBtn) {
+        nextCardBtn.addEventListener('click', () => {
+            if (currentCardIndex < flashcardData.length - 1) {
+                displayCard(currentCardIndex + 1);
+            }
+        });
+    }
+    
+    // Flip card event listener
+    if (flipCardBtn) {
+        flipCardBtn.addEventListener('click', () => {
+            if (mainFlashcard) {
+                mainFlashcard.classList.toggle('flipped');
+            }
+        });
+    }
+    
+    // Main flashcard click to flip
+    if (mainFlashcard) {
+        mainFlashcard.addEventListener('click', () => {
+            mainFlashcard.classList.toggle('flipped');
+        });
+    }
+    
+    // Show all cards button
+    if (showAllBtn) {
+        showAllBtn.addEventListener('click', showAllCards);
+    }
+    
+    // Reset progress button
+    if (resetProgressBtn) {
+        resetProgressBtn.addEventListener('click', () => {
+            for (let i = 0; i < flashcardData.length; i++) {
+                cardStatus[i].reviewed = false;
+                cardStatus[i].mastered = false;
+                cardStatus[i].incorrect = false;
+            }
+            displayCard(0);
+            if (allCardsView) {
+                allCardsView.style.display = 'none';
+            }
+        });
+    }
+    
+    // Initialize the first card
+    displayCard(0);
+}
+
+// Initialize the flashcard system when the page loads
+if (document.getElementById('algebra-fundamentals')) {
+    document.addEventListener('DOMContentLoaded', initializeAlgebraFundamentalsFlashcards);
+}
+
+// Also initialize when the topic is switched to algebra fundamentals
+function initializeAlgebraFundamentals() {
+    initializeAlgebraFundamentalsFlashcards();
 }
 
 // End of algebra2.js
