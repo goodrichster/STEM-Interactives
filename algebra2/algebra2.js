@@ -2,8 +2,7 @@
 // Comprehensive implementation for 32-week curriculum
 
 // Use the core module's canvas context registry
-// Global variables for canvas contexts
-let canvasContexts = window.canvasContexts || {};
+// canvasContexts is already defined in the core module
 
 // Initialize when page loads
 document.addEventListener('DOMContentLoaded', function() {
@@ -3646,6 +3645,20 @@ function evaluateExpression() {
 
 // Flashcard System for Algebra Fundamentals
 function initializeAlgebraFundamentalsFlashcards() {
+    // Wait for DOM elements to be available
+    const container = document.querySelector('#algebra-fundamentals');
+    if (!container) {
+        console.error('Algebra fundamentals container not found');
+        return;
+    }
+    
+    // Ensure the topic content is visible before initializing
+    if (!container.classList.contains('active')) {
+        console.log('Algebra fundamentals container not active, delaying initialization');
+        setTimeout(initializeAlgebraFundamentalsFlashcards, 100);
+        return;
+    }
+    
     // Define the flashcard data
     const flashcardData = [
         {
@@ -3698,8 +3711,8 @@ function initializeAlgebraFundamentalsFlashcards() {
     // Current card index
     let currentCardIndex = 0;
     
-    // Track which cards have been reviewed and mastered
-    const cardStatus = {};
+    // Initialize card status
+    let cardStatus = {};
     flashcardData.forEach((card, index) => {
         cardStatus[index] = {
             reviewed: false,
@@ -3707,6 +3720,20 @@ function initializeAlgebraFundamentalsFlashcards() {
             incorrect: false
         };
     });
+    
+    // Load existing card status from localStorage
+    if (localStorage.getItem('algebraFundamentalsCards')) {
+        const savedStatus = JSON.parse(localStorage.getItem('algebraFundamentalsCards'));
+        
+        // Update the cardStatus object with saved data
+        for (let i = 0; i < flashcardData.length; i++) {
+            if (savedStatus[i]) {
+                cardStatus[i].reviewed = savedStatus[i].reviewed || false;
+                cardStatus[i].mastered = savedStatus[i].mastered || false;
+                cardStatus[i].incorrect = savedStatus[i].incorrect || false;
+            }
+        }
+    }
     
     // Get DOM elements
     const frontContent = document.getElementById('frontContent');
@@ -3717,9 +3744,14 @@ function initializeAlgebraFundamentalsFlashcards() {
     const allCardsGrid = document.getElementById('allCardsGrid');
     const allCardsView = document.getElementById('allCardsView');
     
+    // Update progress display to reflect loaded state
+    if (progressFill && progressText) {
+        updateProgress();
+    }
+    
     // Display current card
     function displayCard(index) {
-        if (index >= 0 && index < flashcardData.length) {
+        if (index >= 0 && index < flashcardData.length && frontContent && backContent && cardCounter) {
             currentCardIndex = index;
             
             // Update the front and back content
@@ -3730,10 +3762,16 @@ function initializeAlgebraFundamentalsFlashcards() {
             cardCounter.textContent = `${index + 1} / ${flashcardData.length}`;
             
             // Reset the card to front
-            document.getElementById('mainFlashcard').classList.remove('flipped');
+            const mainFlashcard = document.getElementById('mainFlashcard');
+            if (mainFlashcard) {
+                mainFlashcard.classList.remove('flipped');
+            }
             
             // Mark as reviewed
             cardStatus[index].reviewed = true;
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
             
             // Update progress
             updateProgress();
@@ -3750,13 +3788,21 @@ function initializeAlgebraFundamentalsFlashcards() {
             if (cardStatus[i].mastered) masteredCount++;
         }
         
-        const progressPercent = Math.round((reviewedCount / flashcardData.length) * 100);
-        progressFill.style.width = `${progressPercent}%`;
-        progressText.textContent = `${progressPercent}% reviewed`;
+        const masteredPercent = Math.round((masteredCount / flashcardData.length) * 100);
+        
+        // Only update DOM if elements exist
+        if (progressFill) {
+            progressFill.style.width = `${masteredPercent}%`;
+        }
+        if (progressText) {
+            progressText.textContent = `${masteredPercent}% mastered`;
+        }
     }
     
     // Show all cards in grid view
     function showAllCards() {
+        if (!allCardsGrid || !allCardsView) return;
+        
         allCardsGrid.innerHTML = '';
         
         flashcardData.forEach((card, index) => {
@@ -3785,6 +3831,9 @@ function initializeAlgebraFundamentalsFlashcards() {
         
         allCardsView.style.display = 'block';
     }
+    
+    // Make the showAllCards function available globally
+    window.showAllCards = showAllCards;
     
     // Navigation event listeners
     const prevCardBtn = document.getElementById('prevCard');
@@ -3831,6 +3880,76 @@ function initializeAlgebraFundamentalsFlashcards() {
         showAllBtn.addEventListener('click', showAllCards);
     }
     
+    // Got it right button
+    const gotItRightBtn = document.getElementById('gotItRight');
+    if (gotItRightBtn) {
+        gotItRightBtn.addEventListener('click', () => {
+            cardStatus[currentCardIndex].mastered = true;
+            cardStatus[currentCardIndex].incorrect = false;
+            updateProgress();
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
+            // Move to next card if available
+            if (currentCardIndex < flashcardData.length - 1) {
+                displayCard(currentCardIndex + 1);
+            }
+        });
+    }
+    
+    // Make the gotItRight function available globally
+    window.gotItRight = function() {
+        if (typeof currentCardIndex !== 'undefined' && cardStatus && cardStatus[currentCardIndex]) {
+            cardStatus[currentCardIndex].mastered = true;
+            cardStatus[currentCardIndex].incorrect = false;
+            updateProgress();
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
+            // Move to next card if available
+            if (currentCardIndex < flashcardData.length - 1) {
+                displayCard(currentCardIndex + 1);
+            }
+        }
+    };
+    
+    // Got it wrong button
+    const gotItWrongBtn = document.getElementById('gotItWrong');
+    if (gotItWrongBtn) {
+        gotItWrongBtn.addEventListener('click', () => {
+            cardStatus[currentCardIndex].mastered = false;
+            cardStatus[currentCardIndex].incorrect = true;
+            updateProgress();
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
+            // Move to next card if available
+            if (currentCardIndex < flashcardData.length - 1) {
+                displayCard(currentCardIndex + 1);
+            }
+        });
+    }
+    
+    // Make the gotItWrong function available globally
+    window.gotItWrong = function() {
+        if (typeof currentCardIndex !== 'undefined' && cardStatus && cardStatus[currentCardIndex]) {
+            cardStatus[currentCardIndex].mastered = false;
+            cardStatus[currentCardIndex].incorrect = true;
+            updateProgress();
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
+            // Move to next card if available
+            if (currentCardIndex < flashcardData.length - 1) {
+                displayCard(currentCardIndex + 1);
+            }
+        }
+    };
+    
     // Reset progress button
     if (resetProgressBtn) {
         resetProgressBtn.addEventListener('click', () => {
@@ -3839,6 +3958,10 @@ function initializeAlgebraFundamentalsFlashcards() {
                 cardStatus[i].mastered = false;
                 cardStatus[i].incorrect = false;
             }
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
             displayCard(0);
             if (allCardsView) {
                 allCardsView.style.display = 'none';
@@ -3846,18 +3969,132 @@ function initializeAlgebraFundamentalsFlashcards() {
         });
     }
     
+    // Make the resetProgress function available globally
+    window.resetProgress = function() {
+        if (flashcardData && cardStatus) {
+            for (let i = 0; i < flashcardData.length; i++) {
+                cardStatus[i].reviewed = false;
+                cardStatus[i].mastered = false;
+                cardStatus[i].incorrect = false;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('algebraFundamentalsCards', JSON.stringify(cardStatus));
+            
+            displayCard(0);
+            if (allCardsView) {
+                allCardsView.style.display = 'none';
+            }
+        }
+    };
+    
     // Initialize the first card
-    displayCard(0);
+    if (frontContent && backContent && cardCounter && document.getElementById('mainFlashcard')) {
+        displayCard(0);
+    }
+    
+    // Mark as initialized
+    const flashcardContainer = document.querySelector('#algebra-fundamentals .flashcard-container');
+    if (flashcardContainer) {
+        flashcardContainer.dataset.initialized = 'true';
+    }
 }
 
 // Initialize the flashcard system when the page loads
-if (document.getElementById('algebra-fundamentals')) {
-    document.addEventListener('DOMContentLoaded', initializeAlgebraFundamentalsFlashcards);
+// Initialize when the topic is switched to algebra fundamentals
+function initializeAlgebraFundamentals() {
+    console.log('initializeAlgebraFundamentals called');
+    // Check if flashcards are already initialized
+    const existingFlashcardContainer = document.querySelector('#algebra-fundamentals .flashcard-container');
+    if (existingFlashcardContainer && existingFlashcardContainer.dataset.initialized === 'true') {
+        console.log('Flashcards already initialized, resetting state');
+        // If already initialized, just make sure elements are visible and reattach events if needed
+        setTimeout(() => {
+            const flashcardEl = document.getElementById('mainFlashcard');
+            if (flashcardEl) {
+                flashcardEl.classList.remove('flipped');
+                // Ensure event listeners are still attached
+                ensureEventListeners();
+            }
+        }, 100);
+    } else {
+        console.log('Initializing flashcards for first time');
+        // First time initialization
+        setTimeout(initializeAlgebraFundamentalsFlashcards, 0);
+    }
 }
 
-// Also initialize when the topic is switched to algebra fundamentals
-function initializeAlgebraFundamentals() {
-    initializeAlgebraFundamentalsFlashcards();
+// Ensure event listeners are properly attached
+function ensureEventListeners() {
+    const container = document.querySelector('#algebra-fundamentals');
+    if (!container) return;
+    
+    // Reattach event listeners if they're not present
+    const flipBtn = container.querySelector('#flipCard');
+    const rightBtn = container.querySelector('#gotItRight');
+    const wrongBtn = container.querySelector('#gotItWrong');
+    const allBtn = container.querySelector('#showAll');
+    const resetBtn = container.querySelector('#resetProgress');
+    
+    if (flipBtn && !flipBtn.hasAttribute('data-listener-attached')) {
+        flipBtn.addEventListener('click', function() {
+            const flashcard = document.getElementById('mainFlashcard');
+            if (flashcard) {
+                flashcard.classList.toggle('flipped');
+            }
+        });
+        flipBtn.setAttribute('data-listener-attached', 'true');
+    }
+    
+    if (rightBtn && !rightBtn.hasAttribute('data-listener-attached')) {
+        rightBtn.addEventListener('click', function() {
+            if (typeof window.gotItRight === 'function') {
+                window.gotItRight();
+            }
+        });
+        rightBtn.setAttribute('data-listener-attached', 'true');
+    }
+    
+    if (wrongBtn && !wrongBtn.hasAttribute('data-listener-attached')) {
+        wrongBtn.addEventListener('click', function() {
+            if (typeof window.gotItWrong === 'function') {
+                window.gotItWrong();
+            }
+        });
+        wrongBtn.setAttribute('data-listener-attached', 'true');
+    }
+    
+    if (allBtn && !allBtn.hasAttribute('data-listener-attached')) {
+        allBtn.addEventListener('click', function() {
+            if (typeof window.showAllCards === 'function') {
+                window.showAllCards();
+            }
+        });
+        allBtn.setAttribute('data-listener-attached', 'true');
+    }
+    
+    if (resetBtn && !resetBtn.hasAttribute('data-listener-attached')) {
+        resetBtn.addEventListener('click', function() {
+            if (typeof window.resetProgress === 'function') {
+                window.resetProgress();
+            }
+        });
+        resetBtn.setAttribute('data-listener-attached', 'true');
+    }
 }
+
+// Check URL hash on page load to handle permalinks
+window.addEventListener('load', function() {
+    if (window.location.hash === '#algebra-fundamentals') {
+        // Switch to the algebra fundamentals unit and topic
+        switchUnit('unit1');
+        setTimeout(() => {
+            switchTopic('algebra-fundamentals');
+        }, 100);
+    }
+});
+
+// Call updateUrlHash when switching to algebra fundamentals
+// This is handled by the core module's switchTopic function which has been updated to call window.updateUrlHash
 
 // End of algebra2.js

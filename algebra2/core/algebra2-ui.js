@@ -97,6 +97,7 @@ function switchTopic(topicId) {
         'complex-numbers': () => window.Unit1?.updateComplexPlane?.(),
         'quadratic-formula': () => window.Unit1?.updateQuadraticFormula?.(),
         'quadratic-systems': () => window.Unit1?.updateSystemsGraph?.(),
+        'algebra-fundamentals': () => window.initializeAlgebraFundamentals?.(),
         
         // Unit 2 topics
         'polynomial-graphs': () => window.Unit2?.updatePolynomial?.(),
@@ -157,6 +158,11 @@ function switchTopic(topicId) {
     const topicFunction = topicFunctions[topicId];
     if (topicFunction) {
         topicFunction();
+    }
+    
+    // Update URL hash for permalinks
+    if (window.updateUrlHash) {
+        window.updateUrlHash(topicId);
     }
 }
 

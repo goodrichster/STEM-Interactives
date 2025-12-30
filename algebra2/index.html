@@ -467,11 +467,72 @@
         }
 
         .math-formula {
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-family: 'Times New Roman', serif;
             font-weight: bold;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.3;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            padding: 0 10px;
+        }
+        
+        .flashcard-front .math-formula {
+            font-size: 2rem;
+        }
+        
+        .flashcard-back .math-formula {
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+        
+        .card-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .math-formula {
+                font-size: 1.4rem;
+            }
+            
+            .flashcard-front .math-formula {
+                font-size: 1.6rem;
+            }
+            
+            .flashcard-back .math-formula {
+                font-size: 1.2rem;
+                line-height: 1.3;
+            }
+            
+            .flashcard {
+                width: 320px;
+                height: 220px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .math-formula {
+                font-size: 1.2rem;
+            }
+            
+            .flashcard-front .math-formula {
+                font-size: 1.4rem;
+            }
+            
+            .flashcard-back .math-formula {
+                font-size: 1rem;
+            }
+            
+            .flashcard {
+                width: 280px;
+                height: 200px;
+            }
         }
 
         .flip-hint {
@@ -603,7 +664,7 @@
         
         <!-- Unit Navigation -->
         <div class="unit-navigation">
-            <div class="unit-card active" data-unit="unit1">
+            <div class="unit-card" data-unit="unit1">
                 <div class="unit-title">Unit 1: Functions and Equations</div>
                 <div class="unit-description">Domain, range, transformations, quadratics, and complex numbers</div>
                 <div class="unit-weeks">Weeks 1-6</div>
@@ -653,17 +714,17 @@
         <!-- Unit 1: Functions and Equations -->
         <div id="unit1" class="unit-content active">
             <div class="topic-tabs">
-                <button class="topic-button active" data-topic="domain-range">Domain & Range</button>
+                <button class="topic-button" data-topic="domain-range">Domain & Range</button>
                 <button class="topic-button" data-topic="function-characteristics">Characteristics</button>
                 <button class="topic-button" data-topic="transformations">Transformations</button>
                 <button class="topic-button" data-topic="complex-numbers">Complex Numbers</button>
                 <button class="topic-button" data-topic="quadratic-formula">Quadratic Formula</button>
                 <button class="topic-button" data-topic="quadratic-systems">Quadratic Systems</button>
-                <button class="topic-button" data-topic="algebra-fundamentals">Algebra Fundamentals</button>
+                <button class="topic-button active" data-topic="algebra-fundamentals">Algebra Fundamentals</button>
             </div>
 
             <!-- Domain & Range -->
-            <div id="domain-range" class="topic-content active">
+            <div id="domain-range" class="topic-content">
                 <div class="content-area">
                     <div class="visualization-container">
                         <canvas id="domainRangeCanvas" class="algebra-canvas"></canvas>
@@ -845,7 +906,7 @@
             </div>
 
             <!-- Algebra Fundamentals Flashcards -->
-            <div id="algebra-fundamentals" class="topic-content">
+            <div id="algebra-fundamentals" class="topic-content active">
                 <div class="flashcard-container">
                     <div class="flashcard-header">
                         <h2>Algebra Fundamentals</h2>
@@ -879,6 +940,8 @@
 
                     <div class="flashcard-controls">
                         <button class="control-button" id="flipCard">Flip Card</button>
+                        <button class="control-button" id="gotItRight">Got It Right!</button>
+                        <button class="control-button" id="gotItWrong">Got It Wrong</button>
                         <button class="control-button" id="showAll">Show All Cards</button>
                         <button class="control-button" id="resetProgress">Reset Progress</button>
                     </div>
@@ -2059,11 +2122,22 @@
     <script src="core/algebra2-ui.js"></script>
     <script src="core/algebra2-loader.js"></script>
     
+    <!-- Main Algebra 2 Application -->
+    <script src="algebra2.js"></script>
+    
     <!-- Initialize when DOM is loaded -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             initializeCanvases();
             initializeUI();
+            
+            // Automatically switch to Algebra Fundamentals as the default section
+            setTimeout(() => {
+                switchUnit('unit1');
+                setTimeout(() => {
+                    switchTopic('algebra-fundamentals');
+                }, 100);
+            }, 100);
         });
     </script>
 </body>
