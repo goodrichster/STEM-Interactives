@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Geometry Explorer - STEM Interactives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #667eea;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .module-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .module-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .module-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .feature-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .coming-soon-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            backdrop-filter: blur(5px);
+        }
+
+        .coming-soon-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .active-module {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .active-module .module-title,
+        .active-module .module-description {
+            color: white;
+        }
+
+        .active-module .feature-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .module-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 25px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module-content.active {
+            display: block;
+        }
+
+        .content-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .content-description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .visualization-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .visualization-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        select:focus, input[type="range"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        canvas {
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            background: white;
+            max-width: 100%;
+        }
+
+        .info-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        @media (max-width: 1024px) {
+            .visualization-area {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .module-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Advanced Geometry Explorer</h1>
+            <p class="subtitle">Interactive explorations of advanced geometric concepts</p>
+            <a href="../index.html" class="back-link">← Back to Projects</a>
+        </div>
+        
+        <div class="modules-grid">
+            <!-- Conic Sections Module -->
+            <div class="module-card" onclick="activateModule('conic-sections')">
+                <div class="module-icon">📐</div>
+                <h3 class="module-title">Conic Sections</h3>
+                <p class="module-description">Explore parabolas, ellipses, hyperbolas, and circles through interactive visualizations and real-world applications.</p>
+                <div class="module-features">
+                    <span class="feature-tag">Interactive Graphs</span>
+                    <span class="feature-tag">Real-world Examples</span>
+                    <span class="feature-tag">Focus/Directrix</span>
+                </div>
+            </div>
+            
+            <!-- Transformations Module -->
+            <div class="module-card" onclick="activateModule('transformations')">
+                <div class="module-icon">🔄</div>
+                <h3 class="module-title">Geometric Transformations</h3>
+                <p class="module-description">Visualize translations, rotations, reflections, and dilations with coordinate geometry and matrix representations.</p>
+                <div class="module-features">
+                    <span class="feature-tag">Matrix Operations</span>
+                    <span class="feature-tag">Coordinate Geometry</span>
+                    <span class="feature-tag">Composition</span>
+                </div>
+            </div>
+            
+            <!-- 3D Coordinate Geometry Module -->
+            <div class="module-card" onclick="activateModule('3d-coordinates')">
+                <div class="module-icon">🧊</div>
+                <h3 class="module-title">3D Coordinate Geometry</h3>
+                <p class="module-description">Explore points, lines, planes, and surfaces in three-dimensional space with interactive visualizations.</p>
+                <div class="module-features">
+                    <span class="feature-tag">3D Visualization</span>
+                    <span class="feature-tag">Vector Operations</span>
+                    <span class="feature-tag">Distance/Volume</span>
+                </div>
+            </div>
+            
+            <!-- Coming Soon Modules -->
+            <div class="module-card">
+                <div class="coming-soon-overlay">
+                    <div class="coming-soon-text">Coming Soon</div>
+                </div>
+                <div class="module-icon">🔍</div>
+                <h3 class="module-title">Parametric Equations</h3>
+                <p class="module-description">Explore parametric representations of curves and surfaces with dynamic visualizations.</p>
+                <div class="module-features">
+                    <span class="feature-tag">Parametric Curves</span>
+                    <span class="feature-tag">Motion Paths</span>
+                    <span class="feature-tag">Polar Coordinates</span>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="coming-soon-overlay">
+                    <div class="coming-soon-text">Coming Soon</div>
+                </div>
+                <div class="module-icon">🌐</div>
+                <h3 class="module-title">Spherical Geometry</h3>
+                <p class="module-description">Study non-Euclidean geometry on spherical surfaces and applications in navigation and astronomy.</p>
+                <div class="module-features">
+                    <span class="feature-tag">Great Circles</span>
+                    <span class="feature-tag">Spherical Triangles</span>
+                    <span class="feature-tag">Navigation</span>
+                </div>
+            </div>
+            
+            <div class="module-card">
+                <div class="coming-soon-overlay">
+                    <div class="coming-soon-text">Coming Soon</div>
+                </div>
+                <div class="module-icon">🧩</div>
+                <h3 class="module-title">Fractal Geometry</h3>
+                <p class="module-description">Discover self-similar patterns and infinite complexity through iterative geometric constructions.</p>
+                <div class="module-features">
+                    <span class="feature-tag">Self-Similarity</span>
+                    <span class="feature-tag">Recursive Patterns</span>
+                    <span class="feature-tag">Dimension Theory</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Conic Sections Content -->
+        <div id="conic-sections-content" class="module-content">
+            <div class="content-header">
+                <h2 class="content-title">Conic Sections Explorer</h2>
+                <p class="content-description">Explore the four types of conic sections formed by intersecting a plane with a cone</p>
+            </div>
+            
+            <div class="visualization-area">
+                <div class="control-panel">
+                    <div class="control-group">
+                        <label class="control-label">Conic Type</label>
+                        <select id="conic-type" onchange="updateConic()">
+                            <option value="circle">Circle</option>
+                            <option value="ellipse">Ellipse</option>
+                            <option value="parabola">Parabola</option>
+                            <option value="hyperbola">Hyperbola</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Parameter Control</label>
+                        <input type="range" id="conic-parameter" min="1" max="10" value="3" oninput="updateConic()">
+                        <div id="parameter-display">Parameter: 3</div>
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="info-title">Properties</div>
+                        <div class="info-item">
+                            <span class="info-label">Type:</span>
+                            <span class="info-value" id="conic-type-display">Circle</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Equation:</span>
+                            <span class="info-value" id="conic-equation">x² + y² = r²</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Focus:</span>
+                            <span class="info-value" id="conic-focus">(0, 0)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <canvas id="conic-canvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Transformations Content -->
+        <div id="transformations-content" class="module-content">
+            <div class="content-header">
+                <h2 class="content-title">Geometric Transformations</h2>
+                <p class="content-description">Apply transformations to geometric figures and observe the effects</p>
+            </div>
+            
+            <div class="visualization-area">
+                <div class="control-panel">
+                    <div class="control-group">
+                        <label class="control-label">Transformation Type</label>
+                        <select id="transform-type" onchange="updateTransform()">
+                            <option value="translation">Translation</option>
+                            <option value="rotation">Rotation</option>
+                            <option value="reflection">Reflection</option>
+                            <option value="dilation">Dilation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Transform Parameters</label>
+                        <input type="range" id="transform-param1" min="-5" max="5" value="2" oninput="updateTransform()">
+                        <input type="range" id="transform-param2" min="0" max="360" value="45" oninput="updateTransform()">
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="info-title">Transformation Matrix</div>
+                        <div id="matrix-display">[[1, 0], [0, 1]]</div>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <canvas id="transform-canvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3D Coordinates Content -->
+        <div id="3d-coordinates-content" class="module-content">
+            <div class="content-header">
+                <h2 class="content-title">3D Coordinate Geometry</h2>
+                <p class="content-description">Visualize points, lines, and planes in three-dimensional space</p>
+            </div>
+            
+            <div class="visualization-area">
+                <div class="control-panel">
+                    <div class="control-group">
+                        <label class="control-label">Object Type</label>
+                        <select id="3d-object-type" onchange="update3DObject()">
+                            <option value="point">Point</option>
+                            <option value="line">Line</option>
+                            <option value="plane">Plane</option>
+                            <option value="sphere">Sphere</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label class="control-label">Coordinates</label>
+                        <input type="range" id="3d-x" min="-10" max="10" value="3" oninput="update3DObject()">
+                        <input type="range" id="3d-y" min="-10" max="10" value="2" oninput="update3DObject()">
+                        <input type="range" id="3d-z" min="-10" max="10" value="1" oninput="update3DObject()">
+                    </div>
+                    
+                    <div class="info-panel">
+                        <div class="info-title">Object Properties</div>
+                        <div class="info-item">
+                            <span class="info-label">Coordinates:</span>
+                            <span class="info-value" id="3d-coordinates">(3, 2, 1)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Distance from Origin:</span>
+                            <span class="info-value" id="3d-distance">3.74</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="visualization-panel">
+                    <canvas id="3d-canvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./advanced-geometry.js"></script>
+</body>
+</html>
