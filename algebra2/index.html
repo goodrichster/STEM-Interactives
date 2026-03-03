@@ -305,6 +305,28 @@
             color: #666;
             font-size: 1.1rem;
         }
+
+        .card-extra {
+            margin-top: 12px;
+            text-align: left;
+            color: #444;
+        }
+
+        .card-extra h4 {
+            margin-bottom: 6px;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .card-extra ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .card-extra li {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
         
         /* Identities Table Styles */
         .identities-table-container {
@@ -708,6 +730,11 @@
                 <div class="unit-title">Unit 9: Statistics</div>
                 <div class="unit-description">Data distributions, binomial probability, and empirical rule</div>
                 <div class="unit-weeks">Week 32</div>
+            </div>
+            <div class="unit-card" data-unit="flashcards">
+                <div class="unit-title">Flashcards: Systems of Equations</div>
+                <div class="unit-description">Key definitions and choosing solution methods</div>
+                <div class="unit-weeks">Algebra Foundations</div>
             </div>
         </div>
         
@@ -2091,6 +2118,80 @@
                             <h4>Normal Distribution Analysis:</h4>
                             <div id="normalResults"></div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards: Systems of Equations -->
+        <div id="flashcards" class="unit-content">
+            <div class="content-area">
+                <div class="visualization-container">
+                    <div class="flashcard-container">
+                        <div class="flashcard-header">
+                            <h2>Key Definitions + Choosing a Method</h2>
+                            <p>Algebra 1 Systems of Equations — shareable flashcards</p>
+                        </div>
+
+                        <div class="flashcard-navigation">
+                            <button class="nav-button" id="prevFlashcard">← Previous</button>
+                            <span class="card-counter" id="flashcardCounter">1 / 1</span>
+                            <button class="nav-button" id="nextFlashcard">Next →</button>
+                        </div>
+
+                        <div class="flashcard-main">
+                            <div class="flashcard" id="flashcard" onclick="window.Algebra2Flashcards?.flipCard?.()">
+                                <div class="flashcard-front">
+                                    <div class="card-content">
+                                        <div class="card-label">Term</div>
+                                        <div class="math-formula" id="frontText"></div>
+                                        <div class="flip-hint">Click to reveal definition →</div>
+                                    </div>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="card-content">
+                                        <div class="card-label">Definition</div>
+                                        <div class="math-formula" id="backText"></div>
+                                        <div class="card-extra" id="examplesSection"></div>
+                                        <div class="card-extra" id="mistakesSection"></div>
+                                        <div class="flip-hint">← Click to see term</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard-controls">
+                            <button class="control-button" id="shuffleFlashcards">Shuffle Cards</button>
+                            <button class="control-button" id="resetFlashcards">Reset Progress</button>
+                            <button class="control-button" id="viewAllFlashcards">View All Cards</button>
+                        </div>
+
+                        <div class="progress-tracker">
+                            <div class="progress-label">Progress:</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="flashcardProgressFill"></div>
+                            </div>
+                            <div class="progress-text" id="flashcardProgressText">0 / 0 cards reviewed</div>
+                        </div>
+
+                        <div class="flashcard-permalink" style="width: 100%; margin-bottom: 20px;">
+                            <label for="flashcardPermalink" class="control-label" style="margin-bottom: 6px;">Permalink to this card</label>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <input id="flashcardPermalink" class="control-input" type="text" readonly style="flex: 1; min-width: 220px;">
+                                <button class="control-button" id="copyPermalink" style="width: auto; min-width: 140px;">Copy Link</button>
+                            </div>
+                        </div>
+
+                        <div class="all-cards-view" id="allFlashcardsView" style="display: none;">
+                            <h3>All Cards</h3>
+                            <div class="cards-grid" id="flashcardsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="controls-panel">
+                    <div class="info-panel">
+                        <h4>About this deck</h4>
+                        <p>Use these flashcards to review core definitions for systems of equations and quickly decide when to use substitution, elimination, or graphing.</p>
                     </div>
                 </div>
             </div>

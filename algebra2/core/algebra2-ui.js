@@ -11,7 +11,8 @@ const moduleRegistry = {
     'unit6': null,
     'unit7': null,
     'unit8': null,
-    'unit9': null
+    'unit9': null,
+    'flashcards': null
 };
 
 // Navigation Functions
@@ -184,7 +185,8 @@ async function loadUnitModule(unitId) {
             'unit6': './units/unit6-sequences.js',
             'unit7': './units/unit7-trigonometry.js',
             'unit8': './units/unit8-probability.js',
-            'unit9': './units/unit9-statistics.js'
+            'unit9': './units/unit9-statistics.js',
+            'flashcards': './units/flashcards.js'
         };
         
         if (moduleMap[unitId]) {
@@ -295,8 +297,20 @@ function setupEventDelegation() {
 // Initialize UI when DOM is loaded
 function initializeUI() {
     setupEventDelegation();
-    
+
+    const params = new URLSearchParams(window.location.search);
+    const deckParam = params.get('deck');
+
     // Set default active unit
+    if (deckParam === 'alg1_key_definitions_systems') {
+        const flashcardUnit = document.querySelector('.unit-card[data-unit="flashcards"]');
+        if (flashcardUnit) {
+            flashcardUnit.classList.add('active');
+            switchUnit('flashcards');
+            return;
+        }
+    }
+
     const defaultUnit = document.querySelector('.unit-card[data-unit="unit1"]');
     if (defaultUnit) {
         defaultUnit.classList.add('active');
